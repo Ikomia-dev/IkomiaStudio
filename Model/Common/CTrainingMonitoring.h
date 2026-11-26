@@ -26,6 +26,13 @@ class CTrainingMonitoring: public QObject
 
     private:
 
+        bool    migrateMLflowFileStore();
+        bool    hasMLflowFileStoreData(const QString& storeFolder) const;
+        bool    normalizeMLflowFileUris(const QString& dbPath) const;
+        void    removeMLflowDatabase(const QString& dbPath) const;
+
+    private:
+
         MapString               m_mlflowConfig;
         MapString               m_tensorboardConfig;
         QNetworkAccessManager*  m_pNetworkMgr = nullptr;
